@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply font-body bg-pantanal-deep text-pantanal-paper antialiased;
+
+    /* Plano de fundo: imagem do Pantanal + overlay escuro
+       O overlay garante que cartas claras e textos
+       continuem legíveis sobre uma foto colorida. */
+    background:
+      linear-gradient(rgba(26, 36, 24, 0.78), rgba(26, 36, 24, 0.78)),
+      url('/images/bg-pantanal.png') center/cover no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+
+    /* VT323 renderiza menor que sans-serif comuns; aumentar tamanho-base
+       para manter a leitura confortável. */
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
+  /* Sobreposição em toda a página */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  #root {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Press Start 2P em títulos: tracking-tight melhora a leitura */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+
+  /* Cartão usado em modais e telas */
+  .paper-card {
+    background-color: #f4ecd8;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(201, 98, 47, 0.06), transparent 35%),
+      radial-gradient(circle at 92% 88%, rgba(45, 58, 38, 0.08), transparent 35%);
+    @apply text-pantanal-ink;
+  }
+
+  /* Borda */
+  .editorial-border {
+    border: 1px solid rgba(26, 20, 16, 0.18);
+    box-shadow:
+      inset 0 0 0 4px #f4ecd8,
+      inset 0 0 0 5px rgba(26, 20, 16, 0.18);
+  }
+
+  .btn-primary {
+    @apply font-pixel text-xs md:text-sm uppercase tracking-[0.18em] px-8 py-4 rounded-sm bg-pantanal-clay text-pantanal-paper border-2 border-pantanal-paper/0 shadow-card transition-all duration-200 ease-out hover:bg-pantanal-terracotta hover:shadow-card-glow hover:-translate-y-0.5 active:translate-y-0 active:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pantanal-ochre focus-visible:ring-offset-2 focus-visible:ring-offset-pantanal-deep;
+  }
+
+  .btn-ghost {
+    @apply font-pixel text-[10px] md:text-xs uppercase tracking-[0.18em] px-6 py-3 rounded-sm bg-transparent text-pantanal-paper border-2 border-pantanal-paper/30 transition-all duration-200 ease-out hover:border-pantanal-ochre hover:text-pantanal-ochre active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pantanal-ochre focus-visible:ring-offset-2 focus-visible:ring-offset-pantanal-deep;
+  }
+
+  /* Label pequeno em pixel art (Press Start 2P) */
+  .label-eyebrow {
+    @apply font-pixel text-[10px] uppercase tracking-[0.2em] text-pantanal-ochre/80;
+  }
+}
+
+/* Anel de onda sonora  */
+.sound-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  border: 2px solid rgba(212, 162, 60, 0.7);
+}
+
+/* Acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
